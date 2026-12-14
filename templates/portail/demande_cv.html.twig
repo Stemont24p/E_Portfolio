@@ -1,0 +1,130 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Télécharger mon CV{% endblock %}
+
+{% block body %}
+
+<div class="cv-page">
+
+    <!-- TITRE EN HAUT A GAUCHE -->
+    <header class="cv-page-header">
+        <h1>TÉLÉCHARGER MON CV</h1>
+    </header>
+
+    <!-- FORMULAIRE AU CENTRE -->
+    <main class="cv-form-wrapper">
+
+        <section class="cv-download-section">
+
+            <h2>Accéder à mon CV</h2>
+
+            <p class="cv-form-description">
+                Merci de compléter les informations suivantes
+                pour accéder au téléchargement de mon CV.
+            </p>
+
+            <form id="cvDownloadForm" novalidate>
+
+                <div class="cv-form-group">
+                    <label for="nom">
+                        Nom
+                        <span id="nomError" class="cv-error" hidden>* obligatoire</span>
+                    </label>
+                    <input type="text" id="nom" placeholder="Votre nom">
+                </div>
+
+                <div class="cv-form-group">
+                    <label for="prenom">
+                        Prénom
+                        <span id="prenomError" class="cv-error" hidden>* obligatoire</span>
+                    </label>
+                    <input type="text" id="prenom" placeholder="Votre prénom">
+                </div>
+
+                <div class="cv-form-group">
+                    <label for="entreprise">
+                        Entreprise
+                        <span id="entrepriseError" class="cv-error" hidden>* obligatoire</span>
+                    </label>
+                    <input type="text" id="entreprise" placeholder="Votre entreprise">
+                </div>
+
+                <button type="submit" class="cv-download-button">
+                    Valider et télécharger mon CV ↓
+                </button>
+
+            </form>
+
+            <a id="pdfLink"
+               href="{{ asset('documents/CV.pdf') }}"
+               download="Mon-CV.pdf"
+               hidden>
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- RETOUR EN BAS A DROITE -->
+    <footer class="cv-page-footer">
+        <a href="{{ path('app_cv') }}" class="cv-back-link">
+            ← Retour à mon CV
+        </a>
+    </footer>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const form = document.getElementById('cvDownloadForm');
+
+    const fields = [
+        { id: 'nom', error: 'nomError' },
+        { id: 'prenom', error: 'prenomError' },
+        { id: 'entreprise', error: 'entrepriseError' }
+    ];
+
+    let validationActive = false;
+
+    function validateField(field) {
+        const input = document.getElementById(field.id);
+        const error = document.getElementById(field.error);
+
+        const empty = input.value.trim() === '';
+
+        error.hidden = !empty;
+
+        return !empty;
+    }
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        validationActive = true;
+
+        let valid = true;
+
+        fields.forEach(function (field) {
+            if (!validateField(field)) {
+                valid = false;
+            }
+        });
+
+        if (valid) {
+            document.getElementById('pdfLink').click();
+        }
+    });
+
+    fields.forEach(function (field) {
+        document.getElementById(field.id).addEventListener('input', function () {
+            if (validationActive) {
+                validateField(field);
+            }
+        });
+    });
+
+});
+</script>
+
+{% endblock %}

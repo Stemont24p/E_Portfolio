@@ -1,20 +1,81 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello PortailController!{% endblock %}
+{% block title %}Accueil - Mon E-portfolio{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 8000px; width: 90%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #1b242d; padding: 5px 6px; }
-</style>
 
-<div class="example-wrapper">
-    <h1>Salut{{ controller_name }}! ✅</h1>
+<div class="home-container">
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/A2TP_SEMIAI_Ilyas/src/Controller/PortailController.php</code></li>
-        <li>Your template at <code>C:/A2TP_SEMIAI_Ilyas/templates/portail/index.html.twig</code></li>
-    </ul>
+    <!-- BOUTON TELECHARGER MON CV EN HAUT A DROITE -->
+    <div class="home-top-button">
+        <a href="{{ path('app_cv') }}" class="home-btn home-btn-primary">
+            Télécharger mon CV
+        </a>
+    </div>
+
+    <!-- PRESENTATION -->
+    <section class="home-profile" id="presentation">
+
+        <div class="home-profile-heading">
+            <p>QUI SUIS-JE ?</p>
+            <h2>À propos de moi</h2>
+            <span>Mon parcours, ma formation et mes ambitions.</span>
+        </div>
+
+        <div class="home-profile-content">
+
+            <!-- CARTE DE PROFIL -->
+            <div class="home-profile-card">
+
+                <div class="home-profile-avatar">
+                    <img src="{{ asset('images/photo-profil.jpg') }}"
+                         alt="Ma photo de profil">
+                </div>
+
+                <h3>Étudiant en BUT RT</h3>
+
+                <span class="home-profile-year">
+                    1ère année
+                </span>
+
+                <p>Réseaux & Télécommunications</p>
+
+            </div>
+
+            <!-- TEXTE DE PRESENTATION -->
+            <div class="home-profile-text">
+
+                <h3>Bienvenue sur mon profil</h3>
+
+                <p class="home-profile-intro">
+                    Je suis étudiant en première année de BUT Réseaux
+                    & Télécommunications.
+                </p>
+
+                <p>
+                    Je développe progressivement mes compétences dans
+                    les réseaux informatiques, les systèmes et les
+                    télécommunications.
+                </p>
+
+                <p>
+                    Cette page vous permet de découvrir mon parcours
+                    et mes objectifs.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- BOUTON EN SAVOIR PLUS EN BAS A DROITE -->
+        <div class="home-bottom-button">
+            <a href="{{ path('app_Loisirs') }}" class="home-btn home-btn-primary">
+                En savoir plus
+            </a>
+        </div>
+
+    </section>
+
 </div>
+
 {% endblock %}

@@ -1,9 +1,158 @@
 {% extends 'base.html.twig' %}
 
-{% block body %} 
-<h1>{{ title }}</h1>
- <p>Bonjour</p>
- <p1>Voici mes Loisirs :</p1>
- <p1> test </p1>
+{% block title %}Mes Loisirs - Mon E-portfolio{% endblock %}
+
+{% block body %}
+
+<div class="loisirs-page">
+
+    <!-- TITRE -->
+    <header class="loisirs-header">
+
+        <p>EN DEHORS DES ÉTUDES</p>
+
+        <h1>Mes passions <span>& loisirs</span></h1>
+
+        <h2>Découvrez ce que j'aime faire pendant mon temps libre.</h2>
+
+    </header>
+
+
+    <!-- CARTE LEAGUE OF LEGENDS -->
+    <section class="passion-card lol-card">
+
+        <div class="passion-logo">
+            <img src="{{ asset('images/lol-logo.png') }}"
+                 alt="Logo League of Legends">
+        </div>
+
+        <div class="passion-info">
+
+            <h3>League of Legends</h3>
+
+            <span class="passion-category">Jeux vidéo</span>
+
+            <p>
+                Je suis passionné par League of Legends, un jeu compétitif
+                qui demande de la stratégie, de la réflexion et un bon
+                esprit d'équipe.
+            </p>
+
+            <div class="lol-details">
+
+                <img class="silver-emblem"
+                     src="{{ asset('images/silver.png') }}"
+                     alt="Rang Silver">
+
+                <div class="rank-info">
+                    <span>Mon classement</span>
+                    <strong>Silver</strong>
+                </div>
+
+                <a href="https://op.gg/lol/summoners/euw/Stemont24p-69008"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="opgg-button">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                    Voir mon profil OP.GG
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="passion-image">
+            <img src="{{ asset('images/lol-banner.jpg') }}"
+                 alt="Illustration League of Legends">
+        </div>
+
+    </section>
+
+
+    <!-- CARTE FOOTBALL -->
+    <section class="passion-card psg-card">
+
+        <div class="passion-logo">
+            <img src="{{ asset('images/psg.png') }}"
+                 alt="Logo Paris Saint-Germain">
+        </div>
+
+        <div class="passion-info">
+
+            <h3>Le football</h3>
+
+            <span class="passion-category">Sport & passion</span>
+
+            <p>
+                Le football est un sport que j'apprécie particulièrement.
+                Je suis notamment supporter du Paris Saint-Germain.
+                J'aime suivre les matchs et soutenir mon équipe.
+            </p>
+
+            <div class="psg-details">
+
+                <strong>ICI C'EST PARIS !</strong>
+
+            </div>
+
+        </div>
+
+        <div class="passion-image">
+            <img src="{{ asset('images/psg-banner.jpg') }}"
+                 alt="Stade du Paris Saint-Germain">
+        </div>
+
+    </section>
+
+
+    <!-- CARTE SPORTS -->
+    <section class="passion-card sports-card">
+
+        <div class="passion-logo">
+             <img src="{{ asset('images/haltere.png') }}"
+                alt="Haltère">
+        </div>
+
+        <div class="passion-info">
+
+            <h3>Les activités sportives</h3>
+
+            <span class="passion-category">Sport & bien-être</span>
+
+            <p>
+                J'aime également pratiquer différents sports.
+                Cela me permet de rester actif, de me dépasser
+                et de partager de bons moments.
+            </p>
+
+            <div class="sports-details">
+
+                <span>
+                    <i class="bi bi-feather"></i>
+                    Badminton
+                </span>
+
+                <span>
+                    <i class="bi bi-people"></i>
+                    Volley-ball
+                </span>
+
+                <span>
+                    <i class="bi bi-table"></i>
+                    Tennis de table
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="passion-image">
+            <img src="{{ asset('images/sports-banner.jpg') }}"
+                 alt="Équipements sportifs">
+        </div>
+
+    </section>
+
+</div>
 
 {% endblock %}

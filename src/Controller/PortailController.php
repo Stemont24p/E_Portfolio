@@ -27,8 +27,13 @@ final class PortailController extends AbstractController
     public function Loisirs(): Response
     {
         return $this->render('portail/Loisirs.html.twig', [
-            'title' => 'À propos de moi',
+            'title' => 'Loisirs',
         ]);
+    }
+    #[Route('/telecharger-mon-cv', name: 'app_demande_cv')]
+    public function demandeCv(): Response
+    {
+          return $this->render('portail/demande_cv.html.twig');
     }
 
 

@@ -1,9 +1,216 @@
 {% extends 'base.html.twig' %}
 
-{% block body %} 
-<h1>{{ title }}</h1>
- <p>Bonjour</p>
- <p1>Voici mon CV :</p1>
- <p1> test</p1>
+{% block title %}Mon CV - Ilyas SEMIAI{% endblock %}
+
+{% block body %}
+
+<div class="cv-wrapper">
+
+    {# Bouton de téléchargement en dehors du cadre #}
+    <div class="cv-download-container">
+        <a href="{{ path('app_demande_cv') }}" class="cv-download-button">
+            Télécharger mon CV <span>↓</span>
+        </a>
+    </div>
+
+    {# Cadre principal du CV #}
+    <div class="cv-page">
+
+        {# Présentation et coordonnées #}
+        <section class="cv-header">
+
+            <div class="cv-photo">
+                <img
+                    src="{{ asset('images/photo-profil.jpg') }}"
+                    alt="Photo de Ilyas SEMIAI"
+                >
+            </div>
+
+            <div class="cv-identity">
+                <h1>Ilyas <span>SEMIAI</span></h1>
+
+                <h2>Étudiant en BUT Réseaux & Télécommunications</h2>
+
+                <div class="cv-contact">
+                    <p>
+                        <i class="bi bi-geo-alt-fill"></i>
+                        Roanne
+                    </p>
+
+                    <p>
+                        <i class="bi bi-envelope-fill"></i>
+                        ilyassemiai8@gmail.com
+                    </p>
+
+                    <p>
+                        <i class="bi bi-telephone-fill"></i>
+                        06 18 47 42 80
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+
+        {# FORMATION #}
+        <section class="cv-section">
+
+            <h3>
+                <i class="bi bi-mortarboard-fill"></i>
+                Formation
+            </h3>
+
+            <div class="cv-entry">
+                <div class="cv-date">2026 – En cours</div>
+
+                <div>
+                    <h4>BUT Réseaux & Télécommunications</h4>
+                    <p class="cv-place">IUT de Roanne – Roanne</p>
+                    <p>Première année de formation dans le domaine des réseaux et des télécommunications.</p>
+                </div>
+            </div>
+
+            <div class="cv-entry">
+                <div class="cv-date">2022 – 2026</div>
+
+                <div>
+                    <h4>Baccalauréat</h4>
+                    <p class="cv-place">Lycée Saint-Denis – Annonay</p>
+                </div>
+            </div>
+
+            <div class="cv-entry">
+                <div class="cv-date">2018 – 2022</div>
+
+                <div>
+                    <h4>Brevet des collèges</h4>
+                    <p class="cv-place">Collège Fernand Berthon – Saint-Rambert-d'Albon</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        {# EXPÉRIENCE PROFESSIONNELLE #}
+        <section class="cv-section">
+
+            <h3>
+                <i class="bi bi-briefcase-fill"></i>
+                Expérience professionnelle
+            </h3>
+
+            <div class="cv-entry">
+                <div class="cv-date">2022</div>
+
+                <div>
+                    <h4>Stagiaire – EAD Architecte</h4>
+
+                    <ul>
+                        <li>Réalisation de plans fictifs pour tester des logiciels professionnels.</li>
+                        <li>Rédaction de mails destinés à des clients fictifs.</li>
+                        <li>Découverte du fonctionnement d'une entreprise d'architecture.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+
+        {# COMPÉTENCES TECHNIQUES #}
+        <section class="cv-section">
+
+            <h3>
+                <i class="bi bi-code-slash"></i>
+                Compétences techniques
+            </h3>
+
+            <div class="cv-skills">
+
+                <div class="cv-skill">
+                    <h4>Réseaux</h4>
+                    <p>Adressage IP, configuration réseau, VLAN</p>
+                </div>
+
+                <div class="cv-skill">
+                    <h4>Systèmes</h4>
+                    <p>Linux, Windows, machines virtuelles</p>
+                </div>
+
+                <div class="cv-skill">
+                    <h4>Programmation</h4>
+                    <p>C++</p>
+                </div>
+
+                <div class="cv-skill">
+                    <h4>Logiciels</h4>
+                    <p>VirtualBox, Wireshark, Packet Tracer</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        {# PROJETS RÉALISÉS #}
+        <section class="cv-section cv-projects">
+
+            <h3>
+                <i class="bi bi-folder-fill"></i>
+                Projets réalisés
+            </h3>
+
+            <div class="cv-project-entry">
+                <h4>Création d'un E-portfolio</h4>
+
+                <p>
+                    Réalisation d'un site personnel avec Symfony et Twig
+                    pour présenter mon parcours, mes compétences et mes réalisations.
+                </p>
+            </div>
+
+            <div class="cv-project-entry">
+                <h4>Audit Wi-Fi et réalisation d'un devis</h4>
+
+                <p>
+                    Participation à un projet d'audit Wi-Fi et à la
+                    réalisation d'un devis.
+                </p>
+            </div>
+
+        </section>
+
+
+        {# LANGUES ET QUALITÉS #}
+        <section class="cv-section cv-last-section">
+
+            <div class="cv-last-column">
+
+                <h3>
+                    <i class="bi bi-translate"></i>
+                    Langues
+                </h3>
+
+                <p><strong>Français :</strong> langue maternelle</p>
+                <p><strong>Anglais :</strong> niveau scolaire</p>
+
+            </div>
+
+            <div class="cv-last-column">
+
+                <h3>
+                    <i class="bi bi-person-check-fill"></i>
+                    Qualités
+                </h3>
+
+                <p>Travail en équipe</p>
+                <p>Organisation</p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
 
 {% endblock %}
