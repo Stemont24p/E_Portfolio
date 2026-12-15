@@ -36,6 +36,11 @@ final class PortailController extends AbstractController
           return $this->render('portail/demande_cv.html.twig');
     }
 
+    #[Route('/portail/competence', name: 'app_competences')]
+    public function competences(): Response
+    {
+          return $this->render('portail/competence.html.twig');
+    }
 
 
     
