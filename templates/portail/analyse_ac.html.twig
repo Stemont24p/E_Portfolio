@@ -1,0 +1,125 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Analyse réflexive - {{ code }}{% endblock %}
+
+{% block body %}
+
+<div class="analyse-ac-page">
+
+    <a href="{{ path('app_portfolio_ac', {code: code}) }}" class="retour-portfolio">
+        <i class="bi bi-arrow-left"></i> Retour au portfolio
+    </a>
+
+    <header class="analyse-ac-header">
+        <p>MON E-PORTFOLIO</p>
+        <h1>Analyse <span>réflexive</span></h1>
+        <h2>{{ code }}</h2>
+        <p>Faire le bilan de mon apprentissage et de ma progression.</p>
+    </header>
+</div>
+{% if code == 'AC13.03' %}
+    {# ANALYSE REFLEXIVE AC13.03 #}
+    <div class="analyse-card">
+        <h3>Expérience</h3>
+        <p>J'ai réalisé un programme informatique à partir d'un algorithme qui avait déjà été conçu. Mon travail consistait à traduire cet algorithme en instructions compréhensibles par l'ordinateur afin d'obtenir un programme fonctionnel.</p>
+    </div>
+
+    <div class="analyse-card">
+        <h3>Sentiments</h3>
+        <p>J'ai trouvé cet exercice assez facile et je me sentais confiant dans ce que je faisais.</p>
+    </div>
+
+    <div class="analyse-card">
+        <h3>Évaluation</h3>
+        <p>La méthode consistant à suivre les différentes étapes de l'algorithme pour construire le programme a bien fonctionné. </p>
+    </div>
+
+    <div class="analyse-card">
+        <h3>Analyse</h3>
+        <p>Cette expérience m'a permis de comprendre que je suis capable de traduire un algorithme en programme. Cependant, il me manque encore de la logique et de la pratique pour concevoir un programme seul, sans fil conducteur.</p>
+    </div>
+
+    <div class="analyse-card">
+        <h3>Conclusion</h3>
+        <p>Je retiens de cette expérience que je suis capable de réaliser un programme à partir d'un algorithme déjà conçu. J'ai également identifié que la logique de programmation est un point que je pourrais améliorer.</p>
+    </div>
+
+    <div class="analyse-card">
+        <h3>Plan d'action</h3>
+        <p>Je pourrais m'entraîner en étudiant davantage d'algorithmes afin de mieux comprendre leur fonctionnement et leur logique. Cependant, la programmation n'est pas actuellement le domaine sur lequel je souhaite me concentrer en priorité. Je préfère développer mes compétences dans la gestion et l'administration des réseaux, car cela correspond davantage au domaine professionnel dans lequel j'aimerais travailler.</p>
+    </div>
+
+{% else %}
+
+{% endif %}
+{% if code == 'AC11.05' %}
+    <div class="analyse-card">
+        <h3>Expérience</h3>
+        <p>J'ai réalisé un ping vers un autre host et j'ai regarder la trame wireshark</p>
+    </div>
+
+    <div class="analyse-card">
+        <h3>Sentiments</h3>
+        <p>J'ai trouvé cet exercice assez facile .</p>
+    </div>
+
+    <div class="analyse-card">
+        <h3>Évaluation</h3>
+        <p>realiser un ping et le visualiser sur wireshark via le protocole ICMP a bien marcher</p>
+    </div>
+
+    <div class="analyse-card">
+        <h3>Analyse</h3>
+        <p>j'ai utiliser les connaissance appris en Sti2d pour realiser le test de connectivité entre les 2 host</p>
+    </div>
+
+    <div class="analyse-card">
+        <h3>Conclusion</h3>
+        <p>Je retiens de cette expérience que je suis capable de verifier la connectivité de 2 host.</p>
+    </div>
+
+    <div class="analyse-card">
+        <h3>Plan d'action</h3>
+        <p>Je pourrais m'entraîner sur des reseaux plus grands et apprendre a trouver d'ou vien l'erreurs si il y'en a.</p>
+    </div>
+
+{% else %}
+
+{% endif %}
+{% if code == 'AC12.01' %}
+    <div class="analyse-card">
+        <h3>Expérience</h3>
+        <p>J'ai réalisé un Audit wifi</p>
+    </div>
+
+    <div class="analyse-card">
+        <h3>Sentiments</h3>
+        <p>J'ai trouvé cet exercice assez long.</p>
+    </div>
+
+    <div class="analyse-card">
+        <h3>Évaluation</h3>
+        <p>lire et utilisé les mesures des signaux a bien marcher</p>
+    </div>
+
+    <div class="analyse-card">
+        <h3>Analyse</h3>
+        <p>j'ai utiliser le NETSCOUF / AIRCHECK-G2 pour mesurer et je n'ai pas utiliser de competences specifiques</p>
+    </div>
+
+    <div class="analyse-card">
+        <h3>Conclusion</h3>
+        <p>Je retiens de cette expérience que je suis capable de realiser un audit wifi.</p>
+    </div>
+
+    <div class="analyse-card">
+        <h3>Plan d'action</h3>
+        <p>Je pourrais m'entraîner a realiser des couvertures wifi pour pouvoir mieux visualiser les signaux</p>
+    </div>
+
+{% else %}
+
+{% endif %}
+
+
+{% endblock %}

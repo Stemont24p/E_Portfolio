@@ -1,17 +1,15 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Télécharger mon CV{% endblock %}
+{% block title %}Télécharger mon CV - Ilyas SEMIAI{% endblock %}
 
 {% block body %}
 
 <div class="cv-page">
 
-    <!-- TITRE EN HAUT A GAUCHE -->
     <header class="cv-page-header">
         <h1>TÉLÉCHARGER MON CV</h1>
     </header>
 
-    <!-- FORMULAIRE AU CENTRE -->
     <main class="cv-form-wrapper">
 
         <section class="cv-download-section">
@@ -30,7 +28,7 @@
                         Nom
                         <span id="nomError" class="cv-error" hidden>* obligatoire</span>
                     </label>
-                    <input type="text" id="nom" placeholder="Votre nom">
+                    <input type="text" id="nom" name="nom" placeholder="Votre nom">
                 </div>
 
                 <div class="cv-form-group">
@@ -38,7 +36,7 @@
                         Prénom
                         <span id="prenomError" class="cv-error" hidden>* obligatoire</span>
                     </label>
-                    <input type="text" id="prenom" placeholder="Votre prénom">
+                    <input type="text" id="prenom" name="prenom" placeholder="Votre prénom">
                 </div>
 
                 <div class="cv-form-group">
@@ -46,7 +44,15 @@
                         Entreprise
                         <span id="entrepriseError" class="cv-error" hidden>* obligatoire</span>
                     </label>
-                    <input type="text" id="entreprise" placeholder="Votre entreprise">
+                    <input type="text" id="entreprise" name="entreprise" placeholder="Votre entreprise">
+                </div>
+
+                <div class="cv-form-group">
+                    <label for="email">
+                        E-mail
+                        <span id="emailError" class="cv-error" hidden>* obligatoire</span>
+                    </label>
+                    <input type="email" id="email" name="email" placeholder="Votre adresse e-mail">
                 </div>
 
                 <button type="submit" class="cv-download-button">
@@ -57,7 +63,7 @@
 
             <a id="pdfLink"
                href="{{ asset('documents/CV.pdf') }}"
-               download="Mon-CV.pdf"
+               download="CV-Ilyas-SEMIAI.pdf"
                hidden>
             </a>
 
@@ -65,7 +71,6 @@
 
     </main>
 
-    <!-- RETOUR EN BAS A DROITE -->
     <footer class="cv-page-footer">
         <a href="{{ path('app_cv') }}" class="cv-back-link">
             ← Retour à mon CV
@@ -82,46 +87,59 @@ document.addEventListener('DOMContentLoaded', function () {
     const fields = [
         { id: 'nom', error: 'nomError' },
         { id: 'prenom', error: 'prenomError' },
-        { id: 'entreprise', error: 'entrepriseError' }
+        { id: 'entreprise', error: 'entrepriseError' },
+        { id: 'email', error: 'emailError' }
     ];
 
     let validationActive = false;
 
     function validateField(field) {
-        const input = document.getElementById(field.id);
-        const error = document.getElementById(field.error);
 
-        const empty = input.value.trim() === '';
+    const input = document.getElementById(field.id);
+    const error = document.getElementById(field.error);
 
-        error.hidden = !empty;
+    let valid = input.value.trim() !== '';
 
-        return !empty;
+    if (field.id === 'email' && valid) {
+        valid = input.validity.valid;
     }
 
+    error.style.display = valid ? 'none' : 'inline';
+
+    return valid;
+}
     form.addEventListener('submit', function (event) {
+
         event.preventDefault();
 
         validationActive = true;
 
-        let valid = true;
+        let formValid = true;
 
         fields.forEach(function (field) {
             if (!validateField(field)) {
-                valid = false;
+                formValid = false;
             }
         });
 
-        if (valid) {
+        if (formValid) {
             document.getElementById('pdfLink').click();
         }
+
     });
 
     fields.forEach(function (field) {
-        document.getElementById(field.id).addEventListener('input', function () {
+
+        const input = document.getElementById(field.id);
+
+        input.addEventListener('input', function () {
+
             if (validationActive) {
                 validateField(field);
             }
+
         });
+
     });
 
 });

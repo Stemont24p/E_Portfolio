@@ -53,5 +53,17 @@
             </div>
         </nav>
         {% block body %}{% endblock %}
+
+        <footer class="site-footer">
+            <p>
+             © {{ "now"|date("Y") }} - Mon E-Portfolio
+            </p>
+
+            <a href="https://www.cnil.fr/fr/mes-demarches/les-droits-pour-maitriser-vos-donnees-personnelles"
+               target="_blank"
+               rel="noopener noreferrer">
+                Protection des données personnelles et droits des utilisateurs
+            </a>
+        </footer>
     </body>
 </html>

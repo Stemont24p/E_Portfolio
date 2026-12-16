@@ -41,6 +41,21 @@ final class PortailController extends AbstractController
     {
           return $this->render('portail/competence.html.twig');
     }
+    #[Route('/portail/portfolio/{code}', name: 'app_portfolio_ac')]
+    public function portfolioAc(string $code): Response
+    {
+          return $this->render('portail/portfolio_ac.html.twig', [
+            'code' => $code,
+        ]);
+    }
+
+    #[Route('/portail/analyse/{code}', name: 'app_analyse_ac')]
+    public function analyseAc(string $code): Response
+    {
+          return $this->render('portail/analyse_ac.html.twig', [
+            'code' => $code,
+        ]);
+    }
 
 
     

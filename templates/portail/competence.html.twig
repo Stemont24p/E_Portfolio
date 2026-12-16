@@ -1,7 +1,126 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mes compétences{% endblock %}
+{% block title %}Mes compétences - Ilyas SEMIAI{% endblock %}
 
 {% block body %}
+
+{% set competences = [
+    {
+        code: '01',
+        nom: 'Administrer',
+        description: 'Administrer les réseaux et l’Internet.',
+        ac: [
+            {code: 'AC11.01', nom: 'Maîtriser les lois fondamentales de l électricité afin d intervenir sur des équipements de réseaux et télécommunications'},
+            {code: 'AC11.02', nom: 'Comprendre l’architecture et les fondements des systèmes numériques,  les principes du codage de l information, des communications et de l Internet'},
+            {code: 'AC11.03', nom: 'Configurer les fonctions de base du réseau local'},
+            {code: 'AC11.04', nom: 'Maîtriser les rôles et principes fondamentaux des systèmes d’exploitation afin d interagir avec ceux-ci pour la configuration et l administration des réseaux et services fournis'},
+            {code: 'AC11.05', nom: 'Savoir identifier les dysfonctionnements du réseau local'},
+            {code: 'AC11.06', nom: 'Installer un poste client et expliquer la procédure mise en place, expliquer la procédure mise en place'}
+        ]
+    },
+    {
+        code: '02',
+        nom: 'Connecter',
+        description: 'Déployer et connecter des infrastructures de communication.',
+        ac: [
+            {code: 'AC12.01', nom: 'Mesurer, analyser et commenter les signaux'},
+            {code: 'AC12.02', nom: 'Caractériser des systèmes de transmissions élémentaires et découvrir la modélisation mathématique de leur fonctionnement'},
+            {code: 'AC12.03', nom: 'Déployer des supports de transmission'},
+            {code: 'AC12.04', nom: 'Connecter les systèmes de ToIP'},
+            {code: 'AC12.05', nom: 'Communiquer avec un tiers et adapter son discours et sa langue à son interlocuteur'}
+        ]
+    },
+    {
+        code: '03',
+        nom: 'Programmer',
+        description: 'Créer des outils et des applications informatiques pour les réseaux et télécommunications.',
+        ac: [
+            {code: 'AC13.01', nom: 'Utiliser un système informatique et ses outils'},
+            {code: 'AC13.02', nom: 'Lire, exécuter, corriger et modifier un programme'},
+            {code: 'AC13.03', nom: 'Traduire un algorithme dans un langage et pour un environnement donné'},
+            {code: 'AC13.04', nom: 'Connaître l’architecture et les technologies d’un site Web'},
+            {code: 'AC13.05', nom: 'Choisir les mécanismes de gestion de données adaptés au développement de l outil et argumenter ses choix'},
+            {code: 'AC13.06', nom: 'S’intégrer dans un environnement propice au développement et au travail collaboratif'}
+        ]
+    }
+] %}
+
+<div class="competences-page">
+
+    <header class="competences-header">
+        <p>MON PARCOURS EN BUT RÉSEAUX & TÉLÉCOMMUNICATIONS</p>
+        <h1>Mes <span>compétences</span></h1>
+        <div class="competences-header-line"></div>
+        <p class="competences-intro">
+            Retrouvez les trois compétences travaillées au cours de ma première année
+            de BUT Réseaux & Télécommunications et les apprentissages critiques associés.
+        </p>
+    </header>
+
+    {# BLOCS DE NAVIGATION #}
+    <nav class="competences-navigation">
+        {% for competence in competences %}
+            <a href="#competence-{{ competence.code }}" class="competence-shortcut">
+                <span class="shortcut-number">{{ competence.code }}</span>
+                <span class="shortcut-content">
+                    <strong>{{ competence.nom }}</strong>
+                    <small>{{ competence.ac|length }} apprentissages critiques</small>
+                </span>
+                <i class="bi bi-arrow-down-short"></i>
+            </a>
+        {% endfor %}
+    </nav>
+
+    {# SECTIONS DES COMPÉTENCES #}
+    <main class="competences-sections">
+
+        {% for competence in competences %}
+            <section id="competence-{{ competence.code }}" class="competence-section">
+
+                <div class="competence-section-title">
+                    <span>{{ competence.code }}</span>
+                    <div>
+                        <h2>{{ competence.nom }}</h2>
+                        <p>{{ competence.description }}</p>
+                    </div>
+                </div>
+
+                <div class="ac-list">
+                    {% for ac in competence.ac %}
+                        <details class="ac-item">
+                            <summary>
+                                <span class="ac-code">{{ ac.code }}</span>
+                                <span class="ac-name">{{ ac.nom }}</span>
+                                <span class="ac-arrow">
+                                    <i class="bi bi-chevron-down"></i>
+                                </span>
+                            </summary>
+
+                            <div class="ac-content">
+                                <p>
+                                    Consultez les éléments de mon portfolio associés à cet apprentissage critique.
+                                </p>
+
+                                <div class="ac-actions">
+                                    <a href="{{ path('app_portfolio_ac', {code: ac.code}) }}">
+                                        <i class="bi bi-folder2-open"></i>
+                                        Voir mon portfolio
+                                    </a>
+
+                                    <a href="{{ path('app_analyse_ac', {code: ac.code}) }}">
+                                        <i class="bi bi-journal-text"></i>
+                                        Analyse réflexive
+                                    </a>
+                                </div>
+                            </div>
+                        </details>
+                    {% endfor %}
+                </div>
+
+            </section>
+        {% endfor %}
+
+    </main>
+</div>
 
 {% endblock %}

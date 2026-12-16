@@ -1,0 +1,234 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon portfolio - {{ code }}{% endblock %}
+
+{% block body %}
+
+<div class="portfolio-ac-page">
+
+    <a href="{{ path('app_competences') }}" class="retour-competences">
+        <i class="bi bi-arrow-left"></i> Retour aux compétences
+    </a>
+
+    <header class="portfolio-ac-header">
+        <p>MON E-PORTFOLIO</p>
+        <h1>Portfolio <span>{{ code }}</span></h1>
+        <p>Retrouvez ici les preuves de mon travail et les compétences développées.</p>
+    </header>
+
+    {% if code == 'AC13.03' %}
+
+    <div class="portfolio-container">
+
+        <div class="portfolio-card">
+            <h3>Ressource / SAE associée</h3>
+            <p>
+                R1.07
+            </p>
+        </div>
+        <div class="portfolio-card">
+            <h3>Type(s) de preuve</h3>
+            <p>
+                Capture d'ecran
+            </p>
+        </div>
+        <div class="portfolio-card">
+            <h3>Titre / référence du document</h3>
+            <p>
+                Projet de Programation
+            </p>
+        </div>
+        <div class="portfolio-card">
+            <h3>Date de réalisation</h3>
+            <p>
+                09/12/2026
+            </p>
+        </div>
+        <div class="portfolio-card">
+            <h3>Contexte (ressource/SAE, séance, situation)</h3>
+            <p>
+                cela se passe durant la realisation d'un projet pour la ressource r1,07
+            </p>
+        </div>
+        <div class="portfolio-card">
+            <h3>Description de la preuve : en quoi ce document démontre précisément la maîtrise de cet AC</h3>
+            <p>
+                il y'a 2 captures d'ecran une pour l'algorithme donné et une pour l'algorithme sous forme de code realisé par moi meme
+            </p>
+        </div>
+
+        <div class="portfolio-card">
+            <h3>Zone d'insertion de la preuve (collez ici une capture / un visuel)</h3>
+            <div class="preuves-grid">
+                <div class="preuve-item">
+                <h3>Preuve 1</h3>
+                <a href="{{ asset('images/preuves/preuve-AC13.03.png') }}" target="_blank">
+                    <img src="{{ asset('images/preuves/preuve-AC13.03.jpg') }}" alt="Preuve AC13.03">
+                </a>
+            </div>
+
+            <div class="preuve-item">
+                <h3>Preuve 2</h3>
+                <a href="{{ asset('images/preuves/preuve2-AC13.03.png') }}" target="_blank">
+                    <img src="{{ asset('images/preuves/preuve2-AC13.03.jpg') }}" alt="Deuxième preuve AC13.03">
+                </a>
+            </div>
+
+        </div>
+
+        <div class="portfolio-card">
+            <h3>auto-évaluation du niveau démontré</h3>
+            <p>
+                3
+            </p>
+        </div>
+
+    </div>
+
+    {% else %}
+{% endif %}
+
+    {% if code == 'AC11.05' %}
+
+    <div class="portfolio-container">
+
+        <div class="portfolio-card">
+            <h3>Ressource / SAE associée</h3>
+            <p>
+                R1.01b 
+            </p>
+        </div>
+        <div class="portfolio-card">
+            <h3>Type(s) de preuve</h3>
+            <p>
+                Capture d'ecran
+            </p>
+        </div>
+        <div class="portfolio-card">
+            <h3>Titre / référence du document</h3>
+            <p>
+                Wireshark Tp
+            </p>
+        </div>
+        <div class="portfolio-card">
+            <h3>Date de réalisation</h3>
+            <p>
+                25/11/2026
+            </p>
+        </div>
+        <div class="portfolio-card">
+            <h3>Contexte (ressource/SAE, séance, situation)</h3>
+            <p>
+                cela se passe durant un Tp sur wireshark
+            </p>
+        </div>
+        <div class="portfolio-card">
+            <h3>Description de la preuve : en quoi ce document démontre précisément la maîtrise de cet AC</h3>
+            <p>
+                Je suis capable de verifer la connectivité entre 2 host et donc savoir si il y'a un disfonctionnement sur mon reseau local grace a un ping
+            </p>
+        </div>
+
+        <div class="portfolio-card">
+            <h3>Zone d'insertion de la preuve (collez ici une capture / un visuel)</h3>
+            <div class="preuves-grid">
+                <div class="preuve-item">
+                <a href="{{ asset('images/preuves/preuve-AC11.05.png') }}" target="_blank">
+                    <img src="{{ asset('images/preuves/preuve-AC11.05.jpg') }}" alt="Preuve AC11.05">
+                </a>
+            </div>
+        </div>
+
+        <div class="portfolio-card">
+            <h3>auto-évaluation du niveau démontré</h3>
+            <p>
+                2
+            </p>
+        </div>
+
+    </div>
+
+    {% else %}
+
+{% endif %}
+    {% if code == 'AC12.01' %}
+
+    <div class="portfolio-container">
+
+        <div class="portfolio-card">
+            <h3>Ressource / SAE associée</h3>
+            <p>
+                SAE 1.03
+            </p>
+        </div>
+        <div class="portfolio-card">
+            <h3>Type(s) de preuve</h3>
+            <p>
+                Capture d'ecran
+            </p>
+        </div>
+        <div class="portfolio-card">
+            <h3>Titre / référence du document</h3>
+            <p>
+                appareil et relever de donné
+            </p>
+        </div>
+        <div class="portfolio-card">
+            <h3>Date de réalisation</h3>
+            <p>
+                25/11/2026
+            </p>
+        </div>
+        <div class="portfolio-card">
+            <h3>Contexte (ressource/SAE, séance, situation)</h3>
+            <p>
+                cela se passe durant une SAE ou je devais realiser un audit wifi
+            </p>
+        </div>
+        <div class="portfolio-card">
+            <h3>Description de la preuve : en quoi ce document démontre précisément la maîtrise de cet AC</h3>
+            <p>
+                Je suis capable de mesurerdes signaux a l'aide d'un appareil specifique 
+            </p>
+        </div>
+
+        <div class="portfolio-card">
+            <h3>Zone d'insertion de la preuve (collez ici une capture / un visuel)</h3>
+            <div class="preuves-grid">
+                <div class="preuve-item">
+                <h3>Preuve 1</h3>
+                <a href="{{ asset('images/preuves/preuve-AC12.01.png') }}" target="_blank">
+                    <img src="{{ asset('images/preuves/preuve-AC12.01.jpg') }}" alt="Preuve AC12.01">
+                </a>
+            </div>
+
+            <div class="preuve-item">
+                <h3>Preuve 2</h3>
+                <a href="{{ asset('images/preuves/preuve2-AC12.01.png') }}" target="_blank">
+                    <img src="{{ asset('images/preuves/preuve2-AC12.01.jpg') }}" alt="Deuxième preuve AC12.01">
+                </a>
+            </div>
+        </div>
+
+        <div class="portfolio-card">
+            <h3>auto-évaluation du niveau démontré</h3>
+            <p>
+                2
+            </p>
+        </div>
+
+    </div>
+
+    {% else %}
+
+{% endif %}
+    <div class="portfolio-ac-actions">
+        <a href="{{ path('app_analyse_ac', {code: code}) }}">
+            Consulter mon analyse réflexive
+            <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}
